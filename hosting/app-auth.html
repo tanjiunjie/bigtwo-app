@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Back to Big Two</title>
+<script>
+// Used only by the Big Two iPhone app: Google sign-in comes back here, and this page hands the sign-in to the app
+// (bigtwo://auth, never another address). It first takes the sign-in out of the address bar, before anything else on the
+// page runs, so it doesn't stay in the browser's history. Only the parts the app needs go on. Nothing is stored or sent.
+(function () {
+  var p = new URLSearchParams(location.hash.slice(1)), q = new URLSearchParams();
+  if (!p.get('access_token') && !p.get('error')) return;
+  ['access_token', 'refresh_token', 'expires_in', 'expires_at', 'token_type', 'error', 'error_description'].forEach(function (k) { if (p.get(k)) q.set(k, p.get(k)); });
+  history.replaceState(null, '', location.pathname);
+  location.replace('bigtwo://auth#' + q.toString());
+})();
+</script>
+<style>body{margin:0;background:#7a0f14;color:#fff3d6;font:17px/1.5 -apple-system,system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;text-align:center;padding:20px;box-sizing:border-box}a{color:#ffd35c}</style>
+</head>
+<body>
+<main><h1>Big Two</h1><p>Signing in to the Big Two app. If nothing happens, go back to the app and try again.</p><p><a href="/">Play in the browser</a></p></main>
+</body>
+</html>

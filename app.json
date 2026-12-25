@@ -1,0 +1,56 @@
+{
+  "expo": {
+    "name": "Big Two",
+    "slug": "bigtwo",
+    "scheme": "bigtwo",
+    "version": "1.0.0",
+    "orientation": "default",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#3d050a",
+    "primaryColor": "#7a0f14",
+    "description": "Big Two (锄大地) for Chinese New Year: play with friends in one link, ranked games, or solo against computer players.",
+    "ios": {
+      "bundleIdentifier": "com.pixelworks.bigtwo",
+      "buildNumber": "1",
+      "supportsTablet": false,
+      "usesAppleSignIn": true,
+      "requireFullScreen": false,
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false,
+        "UIStatusBarStyle": "UIStatusBarStyleLightContent",
+        "CFBundleAllowMixedLocalizations": true,
+        "CFBundleLocalizations": [
+          "en",
+          "zh-Hans",
+          "ms"
+        ]
+      }
+    },
+    "android": {
+      "package": "com.pixelworks.bigtwo",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "backgroundColor": "#7a0f14",
+        "foregroundImage": "./assets/icon.png"
+      },
+      "edgeToEdgeEnabled": true,
+      "blockedPermissions": [
+        "android.permission.RECORD_AUDIO"
+      ]
+    },
+    "plugins": [
+      "expo-web-browser",
+      "expo-apple-authentication",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 200,
+          "resizeMode": "contain",
+          "backgroundColor": "#3d050a"
+        }
+      ]
+    ]
+  }
+}
